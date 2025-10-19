@@ -1,0 +1,85 @@
+/* Змінні для кольорів і відступів */
+:root {
+    --btn-bg: darkblue;
+    --btn-hover-bg: purple;
+    --btn-color: white;
+    --btn-padding: 10px;
+    --search-bg: #eee;
+    --container-max-width: 90%;
+    --container-padding: 15px;
+}
+
+/* Кнопка */
+.btn {
+    display: inline-block;
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
+    text-decoration: none;
+    padding: var(--btn-padding);
+    transition: 0.5s;
+}
+
+.btn:hover {
+    background-color: var(--btn-hover-bg);
+    opacity: 0.8;
+}
+
+/* Контейнер пошуку */
+.search-line {
+    background-color: var(--search-bg);
+    padding: var(--container-padding);
+}
+
+.search-line-container {
+    position: relative;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; /* щоб елементи переносились на мобільних */
+    align-items: center;
+    gap: 10px;
+}
+
+.search-text {
+    flex: 1 1 100%; /* текст на всю ширину на маленьких екранах */
+    text-align: center;
+    margin: 5px 0;
+}
+
+.search-form {
+    flex: 1 1 100%; /* форма на всю ширину на маленьких екранах */
+    display: flex;
+    justify-content: center;
+}
+
+.search-form input {
+    width: 90%;
+    max-width: 400px;
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Медіа-запити для адаптації */
+@media (min-width: 576px) {
+    .search-text, .search-form {
+        flex: 0 1 auto; /* повертаємо звичайний розмір на планшетах */
+    }
+    .search-line-container {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (min-width: 768px) {
+    .btn {
+        padding: calc(var(--btn-padding) + 5px);
+        font-size: 1.1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .search-line-container {
+        max-width: 70%;
+    }
+}
